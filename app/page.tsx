@@ -16,15 +16,18 @@ export const metadata: Metadata = {
 /* ------------------------------------------------------------------ */
 
 const toolkit = [
+  "JavaScript",
   "TypeScript",
-  "React 19",
-  "Next.js 16",
-  "Tailwind CSS v4",
+  "Python",
+  "HTML & CSS",
+  "React",
+  "Next.js",
+  "Node.js",
+  "Tailwind CSS",
   "TanStack Query",
   "FastAPI",
   "PostgreSQL",
-  "SQLAlchemy 2",
-  "Clerk",
+  "SQLAlchemy",
   "Recharts",
 ];
 
