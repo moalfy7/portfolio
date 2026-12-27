@@ -1,15 +1,7 @@
-<Callout tone="status" title="The product runs locally; it is not publicly deployed yet.">
-  LOCATE runs as two working repositories — a Next.js frontend and a FastAPI backend — against a
-  real PostgreSQL database. The screenshots and walkthrough below were captured from that build.
-  Source access is available on request by
-  [email](mailto:mohanadelalfy@gmail.com?subject=LOCATE%20source%20access).
-</Callout>
-
-<h2 id="tour">Product tour</h2>
+<CaseSection id="tour" index="02" title="Product tour">
 
 A quick look at the storefront, checkout, brand console, admin console and Arabic RTL experience.
-The 85-second walkthrough was recorded from the local build; the screenshots below cover the same
-flows.
+The 85-second walkthrough covers the same flows.
 
 <WalkthroughVideo
   src="/demo/locate-walkthrough.mp4"
@@ -24,7 +16,7 @@ flows.
     { at: 61.2, label: "Admin console" },
     { at: 73.8, label: "Arabic RTL storefront" }
   ]}
-  caption="Recorded from the local build. Chapter buttons jump to each scene."
+  caption="Chapter buttons jump to each scene."
 />
 
 ### Storefront and checkout
@@ -183,7 +175,9 @@ flows.
   ]}
 />
 
-<h2 id="how-it-works">How it works</h2>
+</CaseSection>
+
+<CaseSection id="how-it-works" index="03" title="How it works">
 
 LOCATE gives every brand its own console and gives shoppers one storefront across all of them.
 The main pieces:
@@ -202,8 +196,12 @@ The main pieces:
 - **Order lifecycle.** Orders carry per-brand lines, with status updates for brands and
   cancellation rules for customers.
 
-<h2 id="stack">Technologies</h2>
+</CaseSection>
+
+<CaseSection id="stack" index="04" title="Technologies">
 
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Clerk, Recharts
 - **Backend:** FastAPI, SQLAlchemy 2.0, PostgreSQL, Pydantic, REST APIs
 - **Product:** multi-brand marketplace, role-based access, bilingual EN/AR storefront with RTL, brand onboarding and product moderation, Excel/CSV product import, sales analytics
+
+</CaseSection>

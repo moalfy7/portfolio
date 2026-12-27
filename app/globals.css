@@ -248,67 +248,139 @@
     mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
   }
 
-  /* ---------- Case study long-form typography (dark navy pages) ---------- */
-  .prose-case {
-    font-size: 1.0625rem;
+  /* ---------- Case study body (LOCATE, dark navy page) ---------- */
+  .case-body {
+    font-size: 1rem;
     line-height: 1.75;
     color: #94a3b8;
   }
 
-  .prose-case > p,
-  .prose-case > ul,
-  .prose-case > ol,
-  .prose-case > blockquote,
-  .prose-case > table,
-  .prose-case > hr {
-    max-width: 68ch;
+  .case-body > * + * {
+    margin-top: 1.15em;
   }
 
-  .prose-case > * + *,
+  .case-body h3 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: #cbd5e1;
+  }
+
+  .case-body h3::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    flex: none;
+    background: var(--color-teal);
+  }
+
+  .case-body strong {
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+
+  .case-body > ul,
+  .case-body > ol {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.15rem;
+  }
+
+  .case-body > ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .case-body > ul > li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  .case-body > ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--color-teal);
+  }
+
+  .case-body > ol {
+    list-style: decimal;
+  }
+
+  .case-body > ol > li::marker {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: #94a3b8;
+  }
+
+  .case-body a {
+    color: #e2e8f0;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgb(100 255 218 / 0.5);
+    text-underline-offset: 4px;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  .case-body a:hover {
+    color: var(--color-teal);
+    text-decoration-color: var(--color-teal);
+  }
+
+  .case-body :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.14em 0.4em;
+    border-radius: 5px;
+    background: rgb(30 41 59 / 0.8);
+    border: 1px solid #334155;
+    color: #f1f5f9;
+    white-space: nowrap;
+  }
+
+  .case-body > blockquote {
+    border-left: 3px solid var(--color-teal);
+    padding: 0.2rem 0 0.2rem 1.25rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    letter-spacing: -0.01em;
+  }
+
+  .case-body > hr {
+    border: 0;
+    height: 1px;
+    background: #1e293b;
+    margin-top: 3.5rem;
+  }
+
+  /* ---------- Compact dark prose (cards and notes) ---------- */
+  .prose-compact {
+    font-size: 0.975rem;
+    line-height: 1.68;
+    color: #94a3b8;
+  }
+
   .prose-compact > * + * {
     margin-top: 1.15em;
   }
 
-  /* Keep anchored headings clear of the sticky site header. */
-  .prose-case [id] {
-    scroll-margin-top: 6.5rem;
-  }
-
-  .prose-case > h2 {
-    margin-top: 4.5rem;
-    margin-bottom: 1.4rem;
-    font-size: clamp(1.65rem, 3.2vw, 2.15rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.12;
-    color: #e2e8f0;
-    text-wrap: balance;
-  }
-
-  .prose-case > h2::before {
-    content: "";
-    display: block;
-    width: 36px;
-    height: 3px;
-    margin-bottom: 1.1rem;
-    border-radius: 2px;
-    background: var(--color-teal);
-  }
-
-  .prose-case > h3 {
-    margin-top: 2.75rem;
-    margin-bottom: 0.9rem;
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-    color: #e2e8f0;
-    text-wrap: balance;
-  }
-
-  .prose-case > h4,
   .prose-compact > h4 {
-    margin-top: 1.75rem;
+    margin-top: 1.6rem;
     margin-bottom: 0.5rem;
     font-size: 1rem;
     font-weight: 600;
@@ -316,14 +388,11 @@
     color: #e2e8f0;
   }
 
-  .prose-case strong,
   .prose-compact strong {
     font-weight: 600;
     color: #f1f5f9;
   }
 
-  .prose-case > ul,
-  .prose-case > ol,
   .prose-compact > ul,
   .prose-compact > ol {
     padding-left: 1.15rem;
@@ -331,19 +400,16 @@
     gap: 0.5rem;
   }
 
-  .prose-case > ul,
   .prose-compact > ul {
     list-style: none;
     padding-left: 0;
   }
 
-  .prose-case > ul > li,
   .prose-compact > ul > li {
     position: relative;
     padding-left: 1.25rem;
   }
 
-  .prose-case > ul > li::before,
   .prose-compact > ul > li::before {
     content: "";
     position: absolute;
@@ -355,21 +421,16 @@
     background: var(--color-teal);
   }
 
-  .prose-case > ol,
   .prose-compact > ol {
     list-style: decimal;
   }
 
-  .prose-case > ol > li::marker,
   .prose-compact > ol > li::marker {
     font-family: var(--font-mono);
     font-size: 0.85em;
     color: #94a3b8;
   }
 
-  .prose-case > p > a,
-  .prose-case > ul a,
-  .prose-case > ol a,
   .prose-compact a {
     color: #e2e8f0;
     font-weight: 500;
@@ -380,14 +441,10 @@
     transition: color 0.15s ease;
   }
 
-  .prose-case > p > a:hover,
-  .prose-case > ul a:hover,
-  .prose-case > ol a:hover,
   .prose-compact a:hover {
     color: var(--color-teal);
   }
 
-  .prose-case :not(pre) > code,
   .prose-compact :not(pre) > code {
     font-family: var(--font-mono);
     font-size: 0.84em;
@@ -399,23 +456,6 @@
     white-space: nowrap;
   }
 
-  .prose-case > blockquote {
-    border-left: 3px solid var(--color-teal);
-    padding: 0.2rem 0 0.2rem 1.25rem;
-    font-size: 1.15rem;
-    line-height: 1.6;
-    color: #e2e8f0;
-    letter-spacing: -0.01em;
-  }
-
-  .prose-case > hr {
-    border: 0;
-    height: 1px;
-    background: #1e293b;
-    margin-top: 3.5rem;
-  }
-
-  .prose-case > table,
   .prose-compact > table {
     width: 100%;
     border-collapse: collapse;
@@ -424,7 +464,6 @@
     text-align: left;
   }
 
-  .prose-case th,
   .prose-compact th {
     font-family: var(--font-mono);
     font-size: 0.68rem;
@@ -437,7 +476,6 @@
     vertical-align: bottom;
   }
 
-  .prose-case td,
   .prose-compact td {
     padding: 0.7rem 0.9rem;
     border-bottom: 1px solid rgb(51 65 85 / 0.7);
@@ -445,25 +483,13 @@
     color: #cbd5e1;
   }
 
-  .prose-case td strong,
   .prose-compact td strong {
     color: #f1f5f9;
   }
 
-  .prose-case td code,
   .prose-compact td code {
     white-space: normal;
     overflow-wrap: anywhere;
-  }
-
-  .prose-compact {
-    font-size: 0.975rem;
-    line-height: 1.68;
-    color: #94a3b8;
-  }
-
-  .prose-compact > h4 {
-    margin-top: 1.6rem;
   }
 
   /* ---------- Small pieces ---------- */

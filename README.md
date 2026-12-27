@@ -33,7 +33,7 @@ The live URL is set after the first Vercel deployment — see [`docs/launch-chec
 | Route | What it is |
 | --- | --- |
 | `/` | Dark navy + teal homepage: sticky sidebar (name, role, scroll-spy section nav, socials) and a single column with About, Experience, Work and Contact; links out to the LOCATE case study and `/resume` |
-| `/work/locate` | Brief dark navy case study (MDX): status note, 85 s chaptered walkthrough, screenshot tabs, short “How it works” and “Technologies” sections |
+| `/work/locate` | Dark navy case study on the same two-column sidebar shell as the homepage: numbered Overview, Product tour, How it works and Technologies sections, an 85 s chaptered walkthrough, screenshot tabs and a “Back to homepage” button (MDX body) |
 | `/resume` | Light page: one-page resume rendered from TSX with a print stylesheet |
 | `/resume.pdf` | Static PDF generated from `/resume` |
 | `/opengraph-image` | Dynamic 1200×630 OG image |
@@ -81,11 +81,12 @@ app/
   resume/page.tsx         Resume (print-ready sheet)
 components/
   site-header.tsx, site-footer.tsx  Dark navy + teal chrome for inner routes
-  shell-gate.tsx          Hides the shared header/footer on / (homepage has its own)
-  home/spotlight.tsx      Cursor-following teal glow (fine pointers only, reduced-motion aware)
-  home/section-nav.tsx    Scroll-spy sidebar nav (About / Experience / Work / Contact)
-  reveal.tsx, section-heading.tsx
-  engineering-card.tsx, callout.tsx, figure.tsx, code-block.tsx, copy-button.tsx
+  shell-gate.tsx          Hides the shared header/footer on / and /work/locate (own chrome)
+  home/spotlight.tsx      Shared cursor-following teal glow (fine pointers only, reduced-motion aware)
+  home/section-nav.tsx    Shared scroll-spy sidebar nav (items passed by homepage and LOCATE)
+  section-heading.tsx     Shared numbered section heading (sticky bar on small screens)
+  case-section.tsx        Numbered MDX section wrapper for the LOCATE case study
+  reveal.tsx, engineering-card.tsx, callout.tsx, figure.tsx, code-block.tsx, copy-button.tsx
   copy-delegate.tsx       One client listener for every code copy button (mounted in layout)
   browser-frame.tsx, screenshot-tabs.tsx, walkthrough-video.tsx
   architecture-diagram.tsx, schema-map.tsx, print-button.tsx, brand-icons.tsx
@@ -104,8 +105,8 @@ docs/                     Launch, GitHub, LinkedIn and runbook documents (see be
 ## Editing content
 
 - **Facts and links:** `lib/site.ts` (email, phone, GitHub, LinkedIn, canonical URL, nav).
-- **Homepage:** `app/page.tsx` — arrays at the top of the file hold the toolkit pills, experience entries and project cards. Section ids (`about`, `experience`, `work`, `contact`) and their numbers are mirrored in `components/home/section-nav.tsx`; keep them in sync. The layout borrows the two-column sticky sidebar of Brittany Chiang's v5 portfolio with v4-style numbered monospace accents. The homepage and the LOCATE case study use the dark navy/teal treatment; `/resume` keeps the light editorial layout while sharing the dark header and footer.
-- **LOCATE case study:** `content/work/locate.mdx`. It is a brief, screenshot-led overview with anchors `#tour`, `#how-it-works` and `#stack`; screenshot tabs reference files in `public/screenshots/`.
+- **Homepage:** `app/page.tsx` — arrays at the top of the file hold the toolkit pills, experience entries and project cards. Section ids (`about`, `experience`, `work`, `contact`) and their numbers live in the `sections` list in `app/page.tsx`, which feeds `components/home/section-nav.tsx`; keep them in sync with the section markup. The layout borrows the two-column sticky sidebar of Brittany Chiang's v5 portfolio with v4-style numbered monospace accents. The homepage and the LOCATE case study use the same two-column dark navy/teal shell with their own sidebar socials and no global header/footer; `/resume` keeps the light editorial layout while sharing the dark header and footer.
+- **LOCATE case study:** `app/work/locate/page.tsx` holds the sidebar, Overview section, metadata and footer link; `content/work/locate.mdx` holds the Product tour, How it works and Technologies sections through `CaseSection`. Anchors are `#overview`, `#tour`, `#how-it-works` and `#stack`; screenshot tabs reference files in `public/screenshots/`.
 - **Resume:** `app/resume/page.tsx`, then run `npm run resume:pdf` against a running server to refresh `public/resume.pdf`. The script checks one-page fit; if it complains, trim a bullet rather than shrinking the type. Keep the content aligned with the current resume PDF.
 - **SEO / OG:** `app/layout.tsx` metadata, `app/opengraph-image.tsx`, `app/sitemap.ts`, `app/robots.ts`, `app/icon.svg`.
 
@@ -137,9 +138,9 @@ and verifies `.no-print` chrome is hidden, then writes the PDF and checks its pa
 
 - Skip link, semantic landmarks, one `h1` per page, labelled navigation and named sections.
 - Keyboard-operable header menu (Escape closes, focus returns, body scroll locked).
-- Homepage sidebar nav is an in-page anchor list with `aria-current="location"` on the active section;
-  its cursor spotlight only runs for fine pointers and never under `prefers-reduced-motion`, and section
-  labels are decorative text alongside plain `<a href="#id">` links.
+- The homepage and LOCATE sidebar navs are in-page anchor lists with `aria-current="location"` on
+  the active section; the shared cursor spotlight only runs for fine pointers and never under
+  `prefers-reduced-motion`, and section labels are decorative text alongside plain `<a href="#id">` links.
 - Teal focus rings are scoped to dark surfaces (`[data-dark-surface]`): the dark header/footer, homepage and the LOCATE case study. The light `/resume` page keeps the cobalt ring.
 - `prefers-reduced-motion` is honoured in CSS; the site reveal wrapper is visible without
   JavaScript, moves only `transform` (text never fades below its

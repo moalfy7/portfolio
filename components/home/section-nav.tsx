@@ -2,23 +2,22 @@
 
 import { useEffect, useState } from "react";
 
-const sections = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
-  { id: "contact", label: "Contact" },
-] as const;
+export type SectionNavItem = {
+  id: string;
+  label: string;
+};
 
 /**
- * Desktop scroll-spy navigation for the homepage sidebar. The active section
- * is the last one whose top has crossed a reading line in the upper third of
- * the viewport; reaching the bottom of the page always selects the last
- * section so short final sections stay reachable.
+ * Desktop scroll-spy navigation for the sidebar. The active section is the
+ * last one whose top has crossed a reading line in the upper third of the
+ * viewport; reaching the bottom of the page always selects the last section
+ * so short final sections stay reachable.
  */
-export default function SectionNav() {
-  const [activeId, setActiveId] = useState<string>(sections[0].id);
+export default function SectionNav({ sections }: { sections: readonly SectionNavItem[] }) {
+  const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
 
   useEffect(() => {
+    if (sections.length === 0) return;
     const update = () => {
       const threshold = Math.min(window.innerHeight * 0.35, 360);
       let current: string = sections[0].id;
@@ -41,7 +40,7 @@ export default function SectionNav() {
       window.removeEventListener("resize", update);
       window.removeEventListener("hashchange", update);
     };
-  }, []);
+  }, [sections]);
 
   return (
     <nav aria-label="In-page sections" className="mt-16 hidden lg:block">

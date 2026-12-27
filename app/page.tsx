@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site";
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import Spotlight from "@/components/home/spotlight";
 import SectionNav from "@/components/home/section-nav";
+import SectionHeading from "@/components/section-heading";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -102,24 +103,12 @@ const projects: Project[] = [
 /*  Small pieces                                                       */
 /* ------------------------------------------------------------------ */
 
-/**
- * v4-style numbered monospace section label with a hairline. Sticky on small
- * screens (v5 behaviour) so the reader always knows which section is in view,
- * static on desktop where the sidebar already shows the active section.
- */
-function SectionHeading({ index, title }: { index: string; title: string }) {
-  return (
-    <div className="sticky top-0 z-20 -mx-6 mb-6 bg-navy/90 px-6 py-5 backdrop-blur-md md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-8 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
-      <h2 className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-200">
-        <span aria-hidden="true" className="text-teal">
-          {index}.
-        </span>
-        <span>{title}</span>
-        <span aria-hidden="true" className="h-px flex-1 bg-slate-700/80" />
-      </h2>
-    </div>
-  );
-}
+const sections = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "work", label: "Work" },
+  { id: "contact", label: "Contact" },
+] as const;
 
 const pillClass = "rounded-full bg-teal/10 px-3 py-1 text-xs font-medium leading-5 text-teal";
 const inlineLinkClass =
@@ -151,7 +140,7 @@ export default function HomePage() {
               <p className="mt-4 max-w-sm leading-normal">
                 I build fast, accessible interfaces that feel effortless to use.
               </p>
-              <SectionNav />
+              <SectionNav sections={sections} />
             </div>
 
             <ul aria-label="Social media" className="-ml-2.5 mt-8 flex items-center gap-1 lg:mt-0">

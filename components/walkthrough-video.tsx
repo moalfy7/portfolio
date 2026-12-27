@@ -67,7 +67,7 @@ export default function WalkthroughVideo({
         <div className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/80 px-4 py-2.5">
           <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-slate-300">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
-            Recorded walkthrough · local build
+            Recorded walkthrough
           </span>
           <span className="font-mono text-[10.5px] text-slate-400">1280×720 · {length ?? "MP4"}</span>
         </div>

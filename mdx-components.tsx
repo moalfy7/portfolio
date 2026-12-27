@@ -4,6 +4,7 @@ import CodeBlock from "@/components/code-block";
 import Figure from "@/components/figure";
 import Callout from "@/components/callout";
 import ScreenshotTabs from "@/components/screenshot-tabs";
+import CaseSection from "@/components/case-section";
 import EngineeringCard from "@/components/engineering-card";
 import WalkthroughVideo from "@/components/walkthrough-video";
 import ArchitectureDiagram from "@/components/architecture-diagram";
@@ -22,6 +23,7 @@ const components: MDXComponents = {
   Figure,
   Callout,
   ScreenshotTabs,
+  CaseSection,
   EngineeringCard,
   WalkthroughVideo,
   ArchitectureDiagram,

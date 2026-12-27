@@ -1,48 +1,19 @@
-import type { ReactNode } from "react";
-
-type SectionHeadingProps = {
-  eyebrow: string;
-  title: ReactNode;
-  lede?: ReactNode;
-  aside?: ReactNode;
-  tone?: "light" | "dark";
-  className?: string;
-};
-
-export default function SectionHeading({
-  eyebrow,
-  title,
-  lede,
-  aside,
-  tone = "light",
-  className = "",
-}: SectionHeadingProps) {
-  const dark = tone === "dark";
+/**
+ * v4-style numbered monospace section label with a hairline. Sticky on small
+ * screens (v5 behaviour) so the reader always knows which section is in view,
+ * static on desktop where the sidebar already shows the active section.
+ * Shared by the homepage and the LOCATE case study.
+ */
+export default function SectionHeading({ index, title }: { index: string; title: string }) {
   return (
-    <div className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}>
-      <div className="max-w-[36rem]">
-        <p className={`eyebrow flex items-center gap-2.5 ${dark ? "!text-paper/65" : ""}`}>
-          <span aria-hidden="true" className="inline-block h-[2px] w-6 bg-cobalt" />
-          {eyebrow}
-        </p>
-        <h2
-          className={`display mt-4 text-balance text-[clamp(1.9rem,4vw,2.75rem)] ${
-            dark ? "text-paper" : "text-ink"
-          }`}
-        >
-          {title}
-        </h2>
-        {lede ? (
-          <p
-            className={`mt-4 max-w-[54ch] text-pretty text-[16px] leading-relaxed ${
-              dark ? "text-paper/65" : "text-muted"
-            }`}
-          >
-            {lede}
-          </p>
-        ) : null}
-      </div>
-      {aside ? <div className="shrink-0">{aside}</div> : null}
+    <div className="sticky top-0 z-20 -mx-6 mb-6 bg-navy/90 px-6 py-5 backdrop-blur-md md:-mx-12 md:px-12 lg:static lg:mx-0 lg:mb-8 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
+      <h2 className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-slate-200">
+        <span aria-hidden="true" className="text-teal">
+          {index}.
+        </span>
+        <span>{title}</span>
+        <span aria-hidden="true" className="h-px flex-1 bg-slate-700/80" />
+      </h2>
     </div>
   );
 }

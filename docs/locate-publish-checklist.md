@@ -115,15 +115,15 @@ Do the phases in order. Do not update the portfolio to say “live demo” until
 
 ## Phase 5 — Portfolio copy, links and media
 
-- [ ] Update `content/work/locate.mdx`:
-  - [ ] `#status` callout: replace the “not publicly deployed” note with the live demo link,
-        demo accounts and any reset schedule.
-  - [ ] `#tour` intro: if screenshots or video are re-captured after deployment, update the text
-        and media files.
+- [ ] Update `app/work/locate/page.tsx` and `content/work/locate.mdx`:
+  - [ ] Overview section in `app/work/locate/page.tsx`: add the live demo link, demo accounts and
+        any reset schedule (there is no status callout to replace).
+  - [ ] `#tour` intro in `content/work/locate.mdx`: if screenshots or video are re-captured after
+        deployment, update the text and media files.
   - [ ] `#how-it-works` / `#stack`: add the live links, demo credentials, and only **measured**
         Lighthouse results for `/` and the deployed storefront.
-- [ ] Update `app/work/locate/page.tsx` hero CTAs, source-on-request callout (→ live demo / GitHub
-      links) and metadata if needed.
+- [ ] Update the LOCATE sidebar CTA links and metadata in `app/work/locate/page.tsx` if needed
+      (live demo / GitHub links).
 - [ ] Update the homepage (`app/page.tsx`): flagship card CTAs and status, project links to the
       public repos (if they are public), and the proof strip if anything changed.
 - [ ] Update the `LOCATE` result section in `docs/linkedin.md` and `docs/github-profile-README.md`,

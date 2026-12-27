@@ -5,9 +5,10 @@ already been verified locally. Only measured numbers appear here; re-measure on 
 after the first Vercel deploy and update the table with those numbers.
 
 **Status today:** built, verified on a local production build (`next start -p 3100`), not deployed.
-No public domain has been chosen. LOCATE is still described as running locally, with source on
-request — nothing here changes that until
-[`locate-publish-checklist.md`](locate-publish-checklist.md) reaches phase 7.
+No public domain has been chosen. The homepage still notes LOCATE is local-first with public
+deployment pending; the case study itself is a visual tour with no deployment status callout —
+nothing here changes that until [`locate-publish-checklist.md`](locate-publish-checklist.md)
+reaches phase 7.
 
 ---
 
@@ -22,16 +23,16 @@ Run against the final production build served at `http://localhost:3100`:
       `/robots.txt`, `/opengraph-image`, `/icon.svg` all 200 with the expected content type;
       `/about`, `/lab` and `/work/motion-lab` return 404 and are absent from the header, footer,
       sitemap and every page link.
-- [x] Internal links and anchors across all three pages resolve (including `#tour`,
+- [x] Internal links and anchors across all three pages resolve (including `#overview`, `#tour`,
       `#how-it-works`, `#stack` on `/work/locate`).
 - [x] `og:title` / `og:description` / `og:image` and `twitter:card` / `twitter:image` present on
       every route; every page has one `h1` and a canonical URL.
 - [x] Responsive overflow check at 1440, 1024, 768 and 360 px — no horizontal scroll on any page.
 - [x] Homepage + shell (dark navy + teal): `body` and page canvas are `#0f172a`; the shared
-      header/footer are hidden on `/` and present on inner routes; all four homepage sections
-      `#about`, `#experience`, `#work`, `#contact` resolve; the LOCATE project thumbnail loads
-      through `next/image`; focus-visible outlines on dark surfaces are teal; the cursor spotlight
-      is hidden on coarse pointers and skipped under reduced motion.
+      header/footer are hidden on `/` and `/work/locate` and present on `/resume` and the 404
+      page; all four homepage sections `#about`, `#experience`, `#work`, `#contact` resolve; the
+      LOCATE project thumbnail loads through `next/image`; focus-visible outlines on dark surfaces
+      are teal; the cursor spotlight is hidden on coarse pointers and skipped under reduced motion.
 - [x] Homepage content: exactly two Experience entries (LOCATE and INVIA); the university entry is
       removed; the INVIA entry uses “Front-End Developer” and describes the automated ERP and
       dashboard for small businesses, the dashboard tracking equity, stock, cash flow and profit,
@@ -41,22 +42,32 @@ Run against the final production build served at `http://localhost:3100`:
       everywhere (no accented “Résumé”); the Work section shows LOCATE only and links to
       `/work/locate#tour`; no link points to `/about`, `/lab` or `/work/motion-lab`; the toolkit
       pills list TanStack Query and not Framer Motion.
-- [x] Brief case study (`/work/locate`): navy `#0f172a` canvas with slate surfaces and teal
-      accents; no EngineeringCards, tables, code blocks, schemas or deep-dive sections. It shows the
-      status callout, 85 s chaptered walkthrough, 15 screenshots across three screenshot tab groups,
-      six “How it works” bullets and the tech stack, and ends with a single “Back to homepage”
-      button. The Motion & Interaction Lab (`/lab`, `/work/motion-lab`, its component, screenshots
-      and docs) has been removed, along with the `framer-motion` dependency.
-      A 163-check Chrome pass (routes, content, tabs, anchors, overflow, print fit, mobile menu,
-      console/network health) passed with no console errors, page errors or failed resource loads.
+- [x] Case study (`/work/locate`): matches the homepage's two-column sidebar design — same
+      `max-w-7xl` shell, sticky left sidebar (back link, “Case study · Flagship project” eyebrow,
+      LOCATE title, subtitle, intro, scroll-spy nav for Overview / Product tour / How it works /
+      Technologies and the socials + Resume row), teal cursor spotlight, numbered section headings
+      (`01. Overview` … `04. Technologies`) and the same slate/teal typography. The “The product
+      runs locally” callout is removed and the page has no local-build wording; the walkthrough
+      chrome reads “Recorded walkthrough”. The Overview section holds the summary, Role / Timeline
+      / Frontend / Backend meta and inline “See the product” / “Tech stack” links; the remaining
+      sections hold the 85 s chaptered walkthrough, 15 screenshots across three screenshot tab
+      groups, six “How it works” bullets and the tech stack. There are no EngineeringCards,
+      tables, code blocks, schemas or deep-dive sections. Both “Back to homepage” links (sidebar
+      and teal footer button) go to `/`. The Motion & Interaction Lab (`/lab`, `/work/motion-lab`,
+      its component, screenshots and docs) remains removed, along with the `framer-motion`
+      dependency. A 180-check Chrome pass (routes, content, tabs, anchors, scroll-spy, overflow,
+      print fit, mobile menu, console/network health) passed with no console errors, page errors or
+      failed resource loads.
 - [x] `/resume` remains light with the dark header/footer; its footer note links to the LOCATE
       case study only.
-- [x] Mobile menu at 360 px: opens with `aria-expanded="true"`, locks body scroll, lists Work and
-      Resume (no About or Lab), closes on Escape with focus returned to the button and closes on
-      navigation.
+- [x] Mobile menu at 360 px (on `/resume`, where the shared header is shown): opens with
+      `aria-expanded="true"`, locks body scroll, lists Work and Resume (no About or Lab), closes on
+      Escape with focus returned to the button and closes on navigation. On `/work/locate` the
+      shared header/footer are absent and the sidebar in-page nav is hidden below `lg`.
 - [x] Keyboard: first Tab shows the skip link and moves focus to `#main`; LOCATE screenshot tabs
       work with click and arrow keys and swap the image; tab-panel images load after scrolling into
-      view; the LOCATE “Back to homepage” button navigates to `/`.
+      view; the LOCATE sidebar nav marks the active section with `aria-current="location"`; the
+      “Back to homepage” button navigates to `/`.
 - [x] Walkthrough video: loads the real 84.8 s 1280×720 MP4 with poster and plays.
 - [x] 404 page: unknown routes return 404 with “Back home”, the LOCATE case study link and no lab
       button or lab links.
@@ -75,19 +86,19 @@ spikes), so treat these as local baselines, not production guarantees.
 
 | Route | Performance (3 runs) | Median perf | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 100, 100, 100 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 83 ms | 0 | 0.8 s |
-| `/work/locate` | 100, 100, 99 | 100 | 100 | 100 | 100 | 0.9 s | 0.9 s | 74 ms | 0 | 1.1 s |
-| `/resume` | 100, 100, 100 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 76 ms | 0 | 0.8 s |
+| `/` | 100, 100, 99 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 86 ms | 0 | 0.8 s |
+| `/work/locate` | 99, 98, 100 | 99 | 100 | 100 | 100 | 0.9 s | 0.9 s | 119 ms | 0 | 0.9 s |
+| `/resume` | 100, 99, 100 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 53 ms | 0 | 0.8 s |
 
-Measured after removing the Motion & Interaction Lab, updating the homepage Experience copy and
-replacing the LOCATE footer link, on the final local production build (27 December 2026).
+Measured after redesigning the LOCATE case study on the homepage's sidebar shell, on the final
+local production build (27 December 2026).
 
 Notes:
 
 - Accessibility, best practices and SEO measured 100 on every route in every run; CLS was 0 on
   every run.
-- Every route's median performance score is 100. `/` and `/resume` scored 100 in all three runs;
-  `/work/locate` scored 100, 100, 99. Median TBT ranged from 74 to 83 ms and median LCP was
+- `/` and `/resume` had median performance 100 (100, 100, 99 and 100, 99, 100); `/work/locate` had
+  median performance 99 (99, 98, 100). Median TBT ranged from 53 to 119 ms and median LCP was
   0.8–0.9 s.
 - All medians are local baselines. Re-measure on the production URL and replace these numbers
   before treating them as stable.
@@ -171,8 +182,8 @@ Notes:
 
 ## 7. Known limits (not blocking launch)
 
-- LOCATE has no public demo or public repository yet; the case study states that plainly and shows
-  real local captures instead. See [`locate-publish-checklist.md`](locate-publish-checklist.md).
+- LOCATE has no public demo or public repository yet; the homepage still notes that status and the
+  case study shows real captures instead. See [`locate-publish-checklist.md`](locate-publish-checklist.md).
 - Analytics data is empty until the site is on Vercel and Web Analytics is enabled.
 - Lighthouse scores above are from `next start` on a local machine; production numbers will differ
   and should be measured, not assumed.
