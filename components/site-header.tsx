@@ -11,9 +11,6 @@ function isActive(pathname: string, href: string) {
   if (href === "/#work") {
     return pathname.startsWith("/work");
   }
-  if (href === "/lab") {
-    return pathname === "/lab";
-  }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

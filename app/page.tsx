@@ -20,7 +20,7 @@ const toolkit = [
   "React 19",
   "Next.js 16",
   "Tailwind CSS v4",
-  "Framer Motion",
+  "TanStack Query",
   "FastAPI",
   "PostgreSQL",
   "SQLAlchemy 2",
@@ -45,14 +45,14 @@ const experience: Experience[] = [
     href: "/work/locate",
     description:
       "Designing and building a multi-brand fashion marketplace end to end — customer storefront, brand dashboard and admin console in Next.js 16, backed by a FastAPI + PostgreSQL API. Currently local-first while public deployment is pending.",
-    tech: ["Next.js 16", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "SQLAlchemy", "Clerk"],
+    tech: ["Next.js 16", "TypeScript", "Tailwind CSS", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Clerk"],
   },
   {
     dates: "Jun 2025 — Feb 2026",
-    role: "Front-End Developer Intern",
+    role: "Front-End Developer",
     org: "INVIA",
     description:
-      "Built ERP modules for accounting, invoicing, stock management and inventory, plus financial dashboards with interactive charts and reports. Also developed an AI-powered chatbot interface for structured invoice extraction, built reusable UI components, and integrated REST APIs using TanStack Query for data fetching, caching and server-state management.",
+      "INVIA builds an automated ERP and dashboard for small businesses — accounting, invoicing, inventory and financial tracking that let owners run their books without hiring an accountant. Its dashboard tracks equity, stock, cash flow, profit and the other numbers a small business needs to watch. I built pages from scratch, reworked existing dashboard pages and components, and built most of the onboarding flow. I also developed an AI-powered chatbot interface for structured invoice extraction and wired features to the REST API with TanStack Query.",
     tech: ["React", "TypeScript", "Tailwind CSS", "TanStack Query", "REST APIs"],
   },
 ];
@@ -91,21 +91,6 @@ const projects: Project[] = [
     links: [
       { href: "/work/locate", label: "Read case study" },
       { href: "/work/locate#tour", label: "85s walkthrough", icon: "play" },
-    ],
-  },
-  {
-    name: "Motion & Interaction Lab",
-    href: "/work/motion-lab",
-    description:
-      "Eight small, keyboard-operable interaction labs — optimistic rollback, a race-guarded search, a focus-trapped drawer, shared-layout tabs, spring vs tween and more — driven by one shared control bar for duration, easing, distance and reduced motion. Live on this site.",
-    image: {
-      src: "/screenshots/lab-overview.webp",
-      alt: "Motion & Interaction Lab in its dark navy workspace: a sticky control bar with duration, distance, easing, reduced-motion and light/dark controls above lab cards for an optimistic save and a debounced search.",
-    },
-    tech: ["Framer Motion", "React 19", "Accessibility", "Reduced motion", "Design tokens"],
-    links: [
-      { href: "/lab", label: "Try the live lab" },
-      { href: "/work/motion-lab#a11y", label: "Accessibility notes" },
     ],
   },
 ];

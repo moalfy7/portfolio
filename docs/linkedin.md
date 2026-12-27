@@ -2,7 +2,7 @@
 
 Paste-ready copy for Mohanad's LinkedIn profile, kept in sync with this portfolio. Every claim
 here has evidence on the site — do not add skills, metrics or duties that are not backed by the
-LOCATE case study, `/lab`, or the resume.
+LOCATE case study or the resume.
 
 - Replace `YOUR-PORTFOLIO-URL` with the live Vercel URL once it exists (no trailing slash).
 - While LOCATE is not deployed, keep the "runs locally / source on request" wording. After it goes
@@ -29,9 +29,11 @@ Most of my work sits where state, accessibility and real data meet: carts that r
 
 My flagship project is LOCATE, a multi-brand fashion marketplace I am designing and building independently. It puts three role-based portals (customer storefront, brand dashboard, admin console) in one Next.js 16 app over a FastAPI + PostgreSQL API. The parts I am proudest of are the failure paths: optimistic cart and wishlist updates with snapshot rollback, a debounced catalog hook with a stale-response guard, variant-level inventory with a concurrency-guarded checkout transaction, Clerk RS256 JWT verification with cached JWKS, and SQL analytics with date_trunc time series and window functions.
 
-I also built the Motion & Interaction Lab, eight keyboard-operable interaction demos with one shared control bar (duration, distance, easing, reduced motion, light/dark) that run live on my portfolio. It exists so the interaction decisions inside LOCATE can be tried and inspected rather than described.
+Most recently I worked as a Front-End Developer at INVIA, building pages from scratch, reworking existing dashboard pages and components, and building most of the onboarding flow for its automated ERP and dashboard for small businesses. I also developed an AI-powered chatbot interface for structured invoice extraction and wired features to the REST API with TanStack Query.
 
-I care about software that can be inspected. Every technical claim on my portfolio is meant to lead to a screenshot or a working demo — and if I cannot show it, I do not claim it.
+I care about software that can be inspected. Every technical claim on my portfolio is meant to lead to a screenshot or a walkthrough — and if I cannot show it, I do not claim it.
+
+In my spare time, I'm usually gaming, hanging out with friends or playing football.
 
 Currently open to frontend and full-stack roles and contract work, remote or in Cairo.
 Portfolio: YOUR-PORTFOLIO-URL
@@ -43,10 +45,9 @@ GitHub: github.com/moalfy7
 
 Add these once the portfolio is live, in this order:
 
-1. **Portfolio** — `YOUR-PORTFOLIO-URL` — "Brief case studies, the live Motion & Interaction Lab and resume."
+1. **Portfolio** — `YOUR-PORTFOLIO-URL` — "A brief LOCATE case study and resume."
 2. **LOCATE case study** — `YOUR-PORTFOLIO-URL/work/locate` — "A quick visual tour of a multi-brand fashion marketplace: storefront, brand console and admin console screenshots, an 85-second walkthrough, how it works and the tech stack."
-3. **Motion & Interaction Lab** — `YOUR-PORTFOLIO-URL/lab` — "Eight interaction patterns you can try in the browser, including optimistic rollback, a stale-response guard, a focus-trapped drawer, shared-layout tabs and pausable toasts."
-4. **Resume (PDF)** — `YOUR-PORTFOLIO-URL/resume.pdf`
+3. **Resume (PDF)** — `YOUR-PORTFOLIO-URL/resume.pdf`
 
 Later, when the LOCATE repositories are public: link the two repositories as additional Featured
 items. Until then, do not add placeholder or private links.
@@ -88,10 +89,11 @@ The product runs locally with seeded demo data and is not publicly deployed yet;
 - **Description:**
 
 ```text
-- Developed ERP modules for accounting, invoicing, stock management, and inventory operations.
-- Developed financial dashboards featuring interactive charts, financial reports, and data visualizations to help users monitor business performance.
+INVIA builds an automated ERP and dashboard for small businesses — accounting, invoicing, inventory and financial tracking that let owners run their books without hiring an accountant. Its dashboard tracks equity, stock, cash flow, profit and the other numbers a small business needs to watch.
+
+- Built pages from scratch, reworked existing dashboard pages and components, and built most of the onboarding flow.
 - Developed an AI-powered chatbot interface and integrated it with existing backend services to enable structured invoice data extraction.
-- Built reusable UI components using React, TypeScript, and Tailwind CSS to maintain consistency and improve development efficiency.
+- Built reusable UI components using React, TypeScript, and Tailwind CSS.
 - Integrated frontend features with REST APIs using TanStack Query for data fetching, caching, and server-state management.
 - Collaborated with backend developers to integrate application features, troubleshoot issues, and deliver business functionality.
 ```
@@ -121,7 +123,7 @@ Add these to the Skills section (order matters — top three show on the profile
 | 2 | React |
 | 3 | TypeScript |
 | 4 | Tailwind CSS |
-| 5 | Framer Motion |
+| 5 | TanStack Query |
 | 6 | Python |
 | 7 | FastAPI |
 | 8 | SQLAlchemy |
@@ -135,7 +137,7 @@ Do **not** add skill-bar style ratings anywhere. Endorsements are fine; self-rat
 
 ## 7. Post drafts
 
-Three truthful drafts. Post only what is live at the time of posting; attach a real screenshot from
+Two truthful drafts. Post only what is live at the time of posting; attach a real screenshot from
 `public/screenshots/` or a clip from `public/demo/locate-walkthrough.mp4` if you want media.
 
 ### Draft A — when the portfolio goes live
@@ -143,42 +145,18 @@ Three truthful drafts. Post only what is live at the time of posting; attach a r
 ```text
 My portfolio is live: [YOUR-PORTFOLIO-URL]
 
-Two projects, written up as quick overviews instead of long essays.
+LOCATE is written up as a quick visual tour instead of a long essay.
 
 LOCATE is a multi-brand fashion marketplace: a Next.js 16 app with customer, brand and admin portals over a FastAPI + PostgreSQL API. The case study shows real screenshots, an 85-second walkthrough captured from the local build, how the pieces fit together and the tech stack.
 
-Motion & Interaction Lab is the second project and you can try it on the site: eight keyboard-operable labs driven by one control bar, so you can change duration, distance, easing and reduced motion and watch every demo follow.
+LOCATE runs locally and is not publicly deployed yet, so there is no demo link to go stale — source is available on request.
 
-Every claim on the site is backed by a screenshot or the live lab. LOCATE runs locally and is not publicly deployed yet, so there is no demo link to go stale — source is available on request.
-
-Built with Next.js 16, TypeScript, Tailwind CSS v4 and Framer Motion. If you want to run LOCATE yourself, reply or email me and I'll send the demo runbook and seed script.
+Built with Next.js 16, TypeScript and Tailwind CSS v4. If you want to run LOCATE yourself, reply or email me and I'll send the demo runbook and seed script.
 
 #Frontend #NextJS #React #TypeScript #FastAPI
 ```
 
-### Draft B — Motion & Interaction Lab (post once the portfolio is deployed)
-
-```text
-I built a small interaction lab inside my portfolio: [YOUR-PORTFOLIO-URL/lab]
-
-Eight labs, one shared control bar (duration, distance, easing, reduced motion, light/dark):
-
-- Optimistic save with snapshot rollback — save "Draft v2", then save "please fail" and watch the UI return to the last accepted value without overwriting what you typed.
-- Debounced search with a stale-response guard — type "sh", pause, then finish "shirt". Toggle the guard off and the slow reply for "sh" overwrites the newer results.
-- A drawer that traps focus, closes on Escape and returns focus to its trigger.
-- Tabs with a single shared-layout indicator, driven by a keyboard model (arrows, Home, End).
-- Spring vs tween, released at the same moment.
-- Reduced motion honoured in JS, not just CSS.
-- A toast queue that freezes each countdown when paused and resumes with the time that was left.
-
-Latency in the first two labs is simulated with timers on purpose, so the failure case happens every time instead of when the network feels like it.
-
-React 19, TypeScript, Framer Motion, Tailwind CSS v4. How it works, accessibility notes and the tech stack: [YOUR-PORTFOLIO-URL/work/motion-lab]
-
-#React #TypeScript #Frontend #Accessibility
-```
-
-### Draft C — the LOCATE write-up (use before or after launch; no live-demo claim)
+### Draft B — the LOCATE write-up (use before or after launch; no live-demo claim)
 
 ```text
 I wrote up a quick visual tour of LOCATE: [YOUR-PORTFOLIO-URL/work/locate]

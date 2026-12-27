@@ -110,22 +110,11 @@ export default function LocatePage() {
         </article>
 
         {/* Footer nav */}
-        <div className="mt-16 flex flex-col gap-5 rounded-2xl border border-slate-800 bg-slate-800/40 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <p className="eyebrow">Next</p>
-            <p className="mt-2 max-w-[46ch] text-[1.05rem] font-medium leading-snug tracking-[-0.015em] text-slate-100">
-              Try interaction patterns from this build in the Motion &amp; Interaction Lab.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Link href="/work/motion-lab" className="btn btn-teal">
-              Lab case study
-              <ArrowRight className="h-4 w-4" data-arrow aria-hidden="true" />
-            </Link>
-            <Link href="/lab" className="btn btn-teal-outline">
-              Open the lab
-            </Link>
-          </div>
+        <div className="mt-16 flex justify-start">
+          <Link href="/" className="btn btn-teal">
+            Back to homepage
+            <ArrowRight className="h-4 w-4" data-arrow aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>

@@ -23,9 +23,6 @@ export default function NotFound() {
         <Link href="/work/locate" className="btn btn-secondary">
           LOCATE case study
         </Link>
-        <Link href="/lab" className="btn btn-secondary">
-          Motion Lab
-        </Link>
       </div>
     </section>
   );

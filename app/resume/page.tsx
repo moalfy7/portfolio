@@ -233,13 +233,6 @@ export default function ResumePage() {
           className="underline decoration-line-strong underline-offset-4 hover:decoration-ink"
         >
           LOCATE case study
-        </a>{" "}
-        or try the{" "}
-        <a
-          href="/lab"
-          className="underline decoration-line-strong underline-offset-4 hover:decoration-ink"
-        >
-          Motion &amp; Interaction Lab
         </a>
         .
       </p>

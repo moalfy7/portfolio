@@ -35,7 +35,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* The homepage, lab and case studies paint their own dark canvas. Declared in
+  /* The homepage and case studies paint their own dark canvas. Declared in
      the base layer so it is not overridden by utility classes. */
   body:has([data-home]),
   body:has([data-dark-page]) {
@@ -152,7 +152,7 @@
     animation: panel-in 0.22s ease-out both;
   }
 
-  /* ---------- Dark surfaces (homepage, header, footer, lab, case studies) ---------- */
+  /* ---------- Dark surfaces (homepage, header, footer, case studies) ---------- */
   [data-home] ::selection,
   [data-dark-page] ::selection {
     background-color: var(--color-teal);

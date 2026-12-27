@@ -5,8 +5,6 @@ import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 
 const footerNav = [
   { href: "/work/locate", label: "LOCATE case study" },
-  { href: "/work/motion-lab", label: "Motion Lab case study" },
-  { href: "/lab", label: "Interactive lab" },
   { href: "/resume", label: "Resume" },
 ];
 
@@ -104,7 +102,7 @@ export default function SiteFooter() {
         <div className="mt-16 flex flex-col gap-3 border-t border-slate-800 pt-6 text-[13px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Mohanad Alfy. Built and maintained by me.</p>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
-            Next.js 16 · Tailwind CSS v4 · MDX · Framer Motion
+            Next.js 16 · Tailwind CSS v4 · MDX
           </p>
         </div>
       </div>

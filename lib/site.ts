@@ -32,6 +32,5 @@ export const ogImage = {
 
 export const primaryNav = [
   { href: "/#work", label: "Work" },
-  { href: "/lab", label: "Lab" },
   { href: "/resume", label: "Resume" },
 ] as const;

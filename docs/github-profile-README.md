@@ -36,20 +36,13 @@ Status: the production-style build runs locally with seeded demo data. It is not
 
 Case study → [YOUR-PORTFOLIO-URL/work/locate](https://YOUR-PORTFOLIO-URL/work/locate)
 
-## Second project: Motion & Interaction Lab
-
-Eight keyboard-operable interaction labs with one shared control bar — optimistic save with rollback, a stale-response search guard, a focus-trapped drawer, shared-layout tabs, spring vs tween, reduced motion and a pausable toast queue. Built with React 19, TypeScript and Framer Motion.
-
-Try it live → [YOUR-PORTFOLIO-URL/lab](https://YOUR-PORTFOLIO-URL/lab)  
-Case study → [YOUR-PORTFOLIO-URL/work/motion-lab](https://YOUR-PORTFOLIO-URL/work/motion-lab)
-
 ## Stack I reach for
 
-TypeScript · React · Next.js (App Router) · Tailwind CSS · Framer Motion · Python · FastAPI · SQLAlchemy · PostgreSQL · Clerk
+TypeScript · React · Next.js (App Router) · Tailwind CSS · TanStack Query · Python · FastAPI · SQLAlchemy · PostgreSQL · Clerk
 
 ## Portfolio
 
-[YOUR-PORTFOLIO-URL](https://YOUR-PORTFOLIO-URL) — case studies, the live lab and resume.
+[YOUR-PORTFOLIO-URL](https://YOUR-PORTFOLIO-URL) — case study and resume.
 
 ## Contact
 

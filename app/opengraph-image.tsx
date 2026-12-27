@@ -111,7 +111,7 @@ export default function OpenGraphImage() {
             color: "rgba(250,250,249,0.55)",
           }}
         >
-          <span>LOCATE case study · Motion &amp; Interaction Lab · Resume</span>
+          <span>LOCATE case study · Resume</span>
           <span style={{ color: "#FAFAF9" }}>Evidence over adjectives →</span>
         </div>
       </div>
