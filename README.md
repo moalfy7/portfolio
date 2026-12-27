@@ -33,7 +33,7 @@ The live URL is set after the first Vercel deployment — see [`docs/launch-chec
 | Route | What it is |
 | --- | --- |
 | `/` | Dark navy + teal homepage: sticky sidebar (name, role, scroll-spy section nav, socials) and a single column with About, Experience, Work and Contact; links out to the LOCATE case study and `/resume` |
-| `/work/locate` | Dark navy case study on the same two-column sidebar shell as the homepage: numbered Overview, Product tour, How it works and Technologies sections, an 85 s chaptered walkthrough, screenshot tabs and a “Back to homepage” button (MDX body) |
+| `/work/locate` | Dark navy case study on the same two-column sidebar shell as the homepage: numbered Overview, Product tour, How it works and Technologies sections, an 85 s chaptered walkthrough, screenshot tabs with a zoomable lightbox and a “Back to homepage” button (MDX body) |
 | `/resume` | Light page: one-page resume rendered from TSX with a print stylesheet |
 | `/resume.pdf` | Static PDF generated from `/resume` |
 | `/opengraph-image` | Dynamic 1200×630 OG image |
@@ -148,6 +148,10 @@ and verifies `.no-print` chrome is hidden, then writes the PDF and checks its pa
 - Code blocks are server components. Copy buttons are plain server-rendered buttons handled by one
   delegated client listener (`components/copy-delegate.tsx`) mounted once in the layout, with a
   single polite live region announcing the result.
+- LOCATE screenshots open in a portal-rendered modal dialog on a dimmed, blurred backdrop. Clicking
+  the backdrop, caption, label or close button (or pressing Escape) closes it; zoom buttons,
+  `+`/`-`/`0` keys and double-click zoom between 100% and 300% inside a scrollable frame. Focus is
+  trapped while open, returns to the trigger on close, and body scroll is locked.
 - Print stylesheet hides site chrome and renders the resume sheet on white.
 
 Measured Lighthouse results (local production build, three runs per route, medians) are recorded in

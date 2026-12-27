@@ -58,6 +58,16 @@ Run against the final production build served at `http://localhost:3100`:
       dependency. A 180-check Chrome pass (routes, content, tabs, anchors, scroll-spy, overflow,
       print fit, mobile menu, console/network health) passed with no console errors, page errors or
       failed resource loads.
+- [x] Screenshot lightbox: clicking a LOCATE screenshot opens a modal dialog that covers most of the
+      viewport (image fitted to the viewport with its aspect ratio) over a fixed dimmed, blurred
+      slate backdrop. Clicking anywhere outside the picture (backdrop, caption or label) closes it,
+      as do Escape and the close button; clicks inside the image or toolbar keep it open. Zoom
+      buttons step 100% → 150% → 200% → 250% → 300% with `−` / `+` keys and reset via `0`,
+      double-click toggles 100% ↔ 200%, and the zoomed image scrolls inside a centred frame with no
+      overflow at 100%. Focus moves to the close button, stays trapped in the dialog and returns to
+      the trigger on close; body scroll is locked while open. A 30-check desktop + 390 px Chrome
+      pass (open/close, outside clicks, zoom controls, keyboard, double-click, scroll position,
+      focus trap/restore, loaded image, console health) passed with no errors.
 - [x] `/resume` remains light with the dark header/footer; its footer note links to the LOCATE
       case study only.
 - [x] Mobile menu at 360 px (on `/resume`, where the shared header is shown): opens with
@@ -86,20 +96,19 @@ spikes), so treat these as local baselines, not production guarantees.
 
 | Route | Performance (3 runs) | Median perf | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 100, 100, 99 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 86 ms | 0 | 0.8 s |
-| `/work/locate` | 99, 98, 100 | 99 | 100 | 100 | 100 | 0.9 s | 0.9 s | 119 ms | 0 | 0.9 s |
-| `/resume` | 100, 99, 100 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 53 ms | 0 | 0.8 s |
+| `/` | 100, 100, 100 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 39 ms | 0 | 0.8 s |
+| `/work/locate` | 100, 100, 100 | 100 | 100 | 100 | 100 | 0.9 s | 0.9 s | 34 ms | 0 | 0.9 s |
+| `/resume` | 100, 100, 100 | 100 | 100 | 100 | 100 | 0.8 s | 0.8 s | 62 ms | 0 | 0.8 s |
 
-Measured after redesigning the LOCATE case study on the homepage's sidebar shell, on the final
-local production build (27 December 2026).
+Measured after redesigning the LOCATE case study on the homepage's sidebar shell and adding the
+screenshot lightbox, on the final local production build (27 December 2026).
 
 Notes:
 
 - Accessibility, best practices and SEO measured 100 on every route in every run; CLS was 0 on
   every run.
-- `/` and `/resume` had median performance 100 (100, 100, 99 and 100, 99, 100); `/work/locate` had
-  median performance 99 (99, 98, 100). Median TBT ranged from 53 to 119 ms and median LCP was
-  0.8–0.9 s.
+- All three routes measured median performance 100 (every run 100). Median TBT ranged from 34 to
+  62 ms and median LCP was 0.8–0.9 s.
 - All medians are local baselines. Re-measure on the production URL and replace these numbers
   before treating them as stable.
 - LOCATE itself has no Lighthouse scores: it has no public deployment yet. Do not quote any until
@@ -150,8 +159,8 @@ Notes:
 - [ ] Run Lighthouse (mobile, all four categories) against the production URL three times per
       route, replace the table in section 1 with those production numbers (or add a production
       table alongside the local baseline), and keep only measured values.
-- [ ] Repeat the smoke checks on the live site: 360 px mobile menu, skip link, screenshot tabs,
-      video playback, resume download, Back to homepage button.
+- [ ] Repeat the smoke checks on the live site: 360 px mobile menu, skip link, screenshot tabs and
+      lightbox, video playback, resume download, Back to homepage button.
 - [ ] Open the site on a real phone (iOS Safari and Android Chrome if possible) and confirm the
       layout, tap targets and video controls.
 
